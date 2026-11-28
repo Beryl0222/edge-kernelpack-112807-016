@@ -103,6 +103,47 @@
     "edge_mode",
     "roi"
   ],
+  "geometry": {
+    "spatial": {
+      "dilation": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "input_affine": "bn_lab"
+    },
+    "cross": {
+      "dilation": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "input_affine": null
+    },
+    "identity": {
+      "dilation": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "input_affine": null
+    }
+  },
   "tensors": [
     "input",
     "tiny",
