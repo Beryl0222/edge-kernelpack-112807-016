@@ -1,0 +1,113 @@
+{
+  "branches": [
+    [
+      "spatial",
+      "depth",
+      4,
+      1,
+      "bias-zero",
+      [
+        0,
+        4,
+        0,
+        5
+      ]
+    ],
+    [
+      "cross",
+      "point",
+      1,
+      1,
+      "zero",
+      null
+    ],
+    [
+      "identity",
+      null,
+      4,
+      1,
+      "zero",
+      [
+        0,
+        4,
+        0,
+        5
+      ]
+    ]
+  ],
+  "deploy_shape": [
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      8
+    ]
+  ],
+  "preserved": {
+    "groups": [
+      1,
+      4
+    ],
+    "max_kernel": [
+      3,
+      3
+    ],
+    "scratch_bytes": 380
+  },
+  "devices": {
+    "lite": [
+      4
+    ],
+    "full": [
+      1,
+      4
+    ]
+  },
+  "events": [
+    [
+      "freeze",
+      "bn_lab"
+    ],
+    [
+      "compile",
+      "lite"
+    ],
+    [
+      "infer",
+      "input"
+    ],
+    [
+      "infer",
+      "tiny"
+    ],
+    [
+      "unfreeze",
+      "bn_lab"
+    ],
+    [
+      "infer",
+      "input"
+    ],
+    [
+      "compile",
+      "full"
+    ]
+  ],
+  "branch_fields": [
+    "name",
+    "weights",
+    "groups",
+    "stride",
+    "edge_mode",
+    "roi"
+  ],
+  "tensors": [
+    "input",
+    "tiny",
+    "depth",
+    "point",
+    "bn_lab"
+  ]
+}
