@@ -88,7 +88,8 @@
     ],
     [
       "infer",
-      "input"
+      "input",
+      "bn_current"
     ],
     [
       "compile",
@@ -149,6 +150,7 @@
     "tiny",
     "depth",
     "point",
-    "bn_lab"
+    "bn_lab",
+    "bn_current"
   ]
 }
