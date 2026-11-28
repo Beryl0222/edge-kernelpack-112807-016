@@ -83,6 +83,14 @@
       "tiny"
     ],
     [
+      "switch-roi",
+      "lower"
+    ],
+    [
+      "infer",
+      "input"
+    ],
+    [
       "unfreeze",
       "bn_lab"
     ],
@@ -152,5 +160,21 @@
     "point",
     "bn_lab",
     "bn_current"
-  ]
+  ],
+  "roi_profiles": {
+    "lower": {
+      "spatial": [
+        1,
+        5,
+        0,
+        5
+      ],
+      "identity": [
+        1,
+        5,
+        0,
+        5
+      ]
+    }
+  }
 }

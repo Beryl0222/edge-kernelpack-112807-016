@@ -14,6 +14,17 @@ class CaptureTest(unittest.TestCase):
         self.assertTrue(tensors["tiny"].shape[-2] < tensors["depth"].shape[-2])
         self.assertTrue(events["branches"][0][-1] is not None)
 
+    def test_roi_change_targets_existing_branches(self):
+        capture = manifest()
+        branches = {row[0] for row in capture["branches"]}
+        for action in capture["events"]:
+            if action[0] == "switch-roi":
+                profile = capture["roi_profiles"][action[1]]
+                self.assertTrue(profile.keys() <= branches)
+                for y_start, y_end, x_start, x_end in profile.values():
+                    self.assertLess(y_start, y_end)
+                    self.assertLess(x_start, x_end)
+
     def test_runtime_statistics_capture(self):
         events = manifest()["events"]
         thaw = next(i for i, event in enumerate(events) if event[0] == "unfreeze")
